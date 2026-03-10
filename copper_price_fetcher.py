@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Copper Price Fetcher - Process 2
-Fetches real-time copper and metal prices from Yahoo Finance and stores in database
+Metal Price Fetcher - Process 2
+Fetches real-time metal prices (Lithium ETF, aluminum, nickel, zinc, platinum) from Yahoo Finance and stores in database
 """
 
 import yfinance as yf
@@ -53,10 +53,10 @@ def fetch_metal_price_from_yahoo(symbol, metal_name):
         return None
 
 def fetch_all_metal_prices():
-    """Fetch prices for all metals"""
+    """Fetch prices for all metals including lithium"""
     metals = [
-        {'symbol': 'HG=F', 'name': 'Copper'},
-        {'symbol': 'ALI=F', 'name': 'Aluminum'},  # Alternative: 'ALU=F'
+        {'symbol': 'LIT', 'name': 'Lithium ETF'},  # Global X Lithium & Battery Tech ETF
+        {'symbol': 'ALI=F', 'name': 'Aluminum'},
         {'symbol': 'NI=F', 'name': 'Nickel'},
         {'symbol': 'ZN=F', 'name': 'Zinc'},
         {'symbol': 'PL=F', 'name': 'Platinum'},
@@ -73,28 +73,12 @@ def fetch_all_metal_prices():
             logging.info(f"✅ {metal['name']}: ${price_data['price']} ({price_data['price_change_percent']:+.2f}%)")
         else:
             logging.warning(f"❌ Failed to fetch {metal['name']} price")
-            
-            # Add fallback data for copper if it fails
-            if metal['name'] == 'Copper':
-                fallback_data = {
-                    'metal_name': 'Copper',
-                    'symbol': 'HG=F',
-                    'price': 4.12,
-                    'price_change': -0.08,
-                    'price_change_percent': -1.91,
-                    'currency': 'USD',
-                    'exchange': 'COMEX',
-                    'last_updated': datetime.now(),
-                    'source': 'Fallback'
-                }
-                prices.append(fallback_data)
-                logging.info("Added fallback copper price data")
     
     return prices
 
 def main():
     """Main function to fetch and store metal prices"""
-    logging.info("🚀 Starting Copper Price Fetcher (Process 2)")
+    logging.info("🚀 Starting Metal Price Fetcher (Process 2)")
     
     try:
         # Get database connection
@@ -119,7 +103,7 @@ def main():
         logging.info(f"🎉 Successfully processed {len(prices)} metal prices")
         
     except Exception as e:
-        logging.error(f"❌ Error in copper price fetcher: {e}")
+        logging.error(f"❌ Error in metal price fetcher: {e}")
         raise
     
     finally:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Insider Transactions Fetcher - Process 4
-Fetches insider transaction data for copper stocks from US and Canadian sources
+Fetches insider transaction data for lithium stocks from US and Canadian sources
 """
 
 import requests
@@ -255,9 +255,9 @@ def get_canadian_insider_data(ticker, company_name):
         return []
 
 def load_tickers_from_csv():
-    """Load tickers from copper_stocks_complete.csv"""
+    """Load tickers from lithium_stocks_complete.csv"""
     tickers_data = []
-    csv_path = os.path.join(os.path.dirname(__file__), 'copper_stocks_complete.csv')
+    csv_path = os.path.join(os.path.dirname(__file__), 'lithium_stocks_complete.csv')
     
     try:
         with open(csv_path, 'r', encoding='utf-8') as file:

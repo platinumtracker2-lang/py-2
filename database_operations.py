@@ -175,6 +175,53 @@ def insert_cme_copper_price(cursor, connection, copper_data):
         print(f"Error inserting CME copper data for {copper_data['globex_code']}: {e}")
         raise
 
+def insert_lithium_price(cursor, connection, lithium_data):
+    """Insert lithium price data into the database (reusing api_app_cmecopperspot table)"""
+    try:
+        # First, delete any existing records from today
+        delete_query = """
+        DELETE FROM api_app_cmecopperspot 
+        WHERE DATE(scraped_at) = CURRENT_DATE;
+        """
+        cursor.execute(delete_query)
+
+        # SQL query to insert data into the table (reusing copper table structure)
+        # We'll use globex_code field to store 'LITHIUM' identifier
+        insert_query = """
+        INSERT INTO api_app_cmecopperspot (
+            id, globex_code, last_price, price_change, price_change_percent, 
+            volume, is_decrease, source, scraped_at, created_at, updated_at
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+        """
+
+        # Data to be inserted - mapping lithium data to existing table structure
+        lithium_price_data = (
+            str(uuid.uuid4()),  # id (UUID)
+            'LITHIUM_CNY',  # globex_code (identifier)
+            lithium_data['price'],  # last_price
+            lithium_data['price_change'],  # price_change
+            lithium_data['price_change_percent'],  # price_change_percent
+            0,  # volume (not applicable for lithium, set to 0)
+            lithium_data['price_change'] < 0,  # is_decrease
+            lithium_data['source'],  # source
+            lithium_data['scraped_at'],  # scraped_at
+            datetime.now(),  # created_at
+            datetime.now()   # updated_at
+        )
+
+        # Execute the SQL query with the data
+        cursor.execute(insert_query, lithium_price_data)
+        
+        # Commit the transaction
+        connection.commit()
+        print(f"Lithium price data inserted successfully: {lithium_data['price']} {lithium_data['unit']}")
+
+    except Exception as e:
+        # Rollback the transaction in case of an error
+        connection.rollback()
+        print(f"Error inserting lithium price data: {e}")
+        raise
+
 def insert_insider_transaction(cursor, connection, transaction_data):
     """Insert insider transaction data into the database"""
     try:
