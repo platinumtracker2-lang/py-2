@@ -82,7 +82,7 @@ def insert_most_followed_stock(cursor, connection, name, ticker, open_price, clo
 def update_process_status(cursor, connection, process_name):
     """Update the current process status"""
     cursor.execute("DELETE FROM process_python2")
-    cursor.execute("INSERT INTO process_python2 (current_process) VALUES (%s)", (process_name,))
+    cursor.execute("INSERT INTO process_python2 (id, current_process) VALUES (%s, %s)", (str(uuid.uuid4()), process_name))
     connection.commit()
 
 def insert_metal_price(cursor, connection, price_data):
