@@ -37,97 +37,161 @@ def scrape_lithium_price_simple():
         
         lithium_data = None
         
-        # Strategy 1: Look for table with Actual/Previous values
+        # Strategy 1: Parse page text for price patterns with change information (FIRST - most accurate)
         try:
-            # Find all table rows
-            tables = soup.find_all('table')
-            for table in tables:
-                rows = table.find_all('tr')
-                for row in rows:
-                    cells = row.find_all('td')
-                    if len(cells) >= 2:
-                        # Look for Actual and Previous values
-                        cell_texts = [cell.get_text(strip=True) for cell in cells]
-                        
-                        # Check if this row contains price data
-                        for i, text in enumerate(cell_texts):
-                            # Look for numbers that could be lithium prices (50,000 - 6,000,000 CNY/T)
-                            numbers = re.findall(r'(\d+(?:,\d+)*(?:\.\d+)?)', text)
-                            if numbers:
-                                try:
-                                    price = float(numbers[0].replace(',', ''))
-                                    if 50000 <= price <= 6000000:
-                                        # Try to get previous price
-                                        previous_price = price
-                                        if i + 1 < len(cell_texts):
-                                            prev_numbers = re.findall(r'(\d+(?:,\d+)*(?:\.\d+)?)', cell_texts[i + 1])
-                                            if prev_numbers:
-                                                try:
-                                                    previous_price = float(prev_numbers[0].replace(',', ''))
-                                                except ValueError:
-                                                    pass
-                                        
-                                        price_change = price - previous_price
-                                        price_change_percent = (price_change / previous_price * 100) if previous_price != 0 else 0
-                                        
-                                        lithium_data = {
-                                            'price': price,
-                                            'previous_price': previous_price,
-                                            'price_change': price_change,
-                                            'price_change_percent': price_change_percent,
-                                            'currency': 'CNY',
-                                            'unit': 'CNY/T',
-                                            'scraped_at': datetime.now(),
-                                            'source': 'Trading Economics'
-                                        }
-                                        logging.info(f"✅ Found lithium price in table: {price} CNY/T")
-                                        break
-                                except ValueError:
-                                    continue
-                        if lithium_data:
-                            break
-                if lithium_data:
-                    break
+            logging.info("🔍 Analyzing page text for lithium price patterns with change data...")
+            
+            # Look for the text pattern "rose to X CNY/T on DATE, up Y% from the previous day"
+            change_pattern = r'rose to\s+([\d,]+(?:\.\d+)?)\s+CNY/T.*?up\s+([\d.]+)%\s+from the previous day'
+            change_match = re.search(change_pattern, page_text, re.IGNORECASE)
+            
+            if change_match:
+                try:
+                    price = float(change_match.group(1).replace(',', ''))
+                    change_percent = float(change_match.group(2))
+                    
+                    # Calculate previous price from percentage
+                    previous_price = price / (1 + change_percent / 100)
+                    price_change = price - previous_price
+                    
+                    lithium_data = {
+                        'price': price,
+                        'previous_price': previous_price,
+                        'price_change': price_change,
+                        'price_change_percent': change_percent,
+                        'currency': 'CNY',
+                        'unit': 'CNY/T',
+                        'scraped_at': datetime.now(),
+                        'source': 'Trading Economics'
+                    }
+                    logging.info(f"✅ Found price via text parsing: {price} CNY/T (+{change_percent}%, Change: +{price_change:.2f})")
+                except (ValueError, ZeroDivisionError) as e:
+                    logging.error(f"Error calculating price change: {e}")
+                    
         except Exception as e:
-            logging.error(f"❌ Error in table parsing: {e}")
+            logging.error(f"❌ Error in text parsing strategy: {e}")
         
-        # Strategy 2: Parse page text for price patterns
+        # Strategy 2: Look for table with Actual/Previous values
+        if not lithium_data:
+            try:
+                # Find all table rows
+                tables = soup.find_all('table')
+                for table in tables:
+                    rows = table.find_all('tr')
+                    for row in rows:
+                        cells = row.find_all('td')
+                        if len(cells) >= 2:
+                            # Look for Actual and Previous values
+                            cell_texts = [cell.get_text(strip=True) for cell in cells]
+                            
+                            # Check if this row contains price data
+                            for i, text in enumerate(cell_texts):
+                                # Look for numbers that could be lithium prices (50,000 - 6,000,000 CNY/T)
+                                numbers = re.findall(r'(\d+(?:,\d+)*(?:\.\d+)?)', text)
+                                if numbers:
+                                    try:
+                                        price = float(numbers[0].replace(',', ''))
+                                        if 50000 <= price <= 6000000:
+                                            # Try to get previous price from next cell
+                                            previous_price = price
+                                            if i + 1 < len(cell_texts):
+                                                prev_numbers = re.findall(r'(\d+(?:,\d+)*(?:\.\d+)?)', cell_texts[i + 1])
+                                                if prev_numbers:
+                                                    try:
+                                                        prev_val = float(prev_numbers[0].replace(',', ''))
+                                                        if 50000 <= prev_val <= 6000000:
+                                                            previous_price = prev_val
+                                                    except ValueError:
+                                                        pass
+                                            
+                                            price_change = price - previous_price
+                                            price_change_percent = (price_change / previous_price * 100) if previous_price != 0 else 0
+                                            
+                                            lithium_data = {
+                                                'price': price,
+                                                'previous_price': previous_price,
+                                                'price_change': price_change,
+                                                'price_change_percent': price_change_percent,
+                                                'currency': 'CNY',
+                                                'unit': 'CNY/T',
+                                                'scraped_at': datetime.now(),
+                                                'source': 'Trading Economics'
+                                            }
+                                            logging.info(f"✅ Found lithium price in table: {price} CNY/T (Previous: {previous_price}, Change: {price_change:+.2f})")
+                                            break
+                                    except ValueError:
+                                        continue
+                            if lithium_data:
+                                break
+                    if lithium_data:
+                        break
+            except Exception as e:
+                logging.error(f"❌ Error in table parsing: {e}")
+        
+        # Strategy 3: Parse page text for basic price patterns (fallback)
         if not lithium_data:
             try:
                 logging.info("🔍 Analyzing page text for lithium price patterns...")
                 
-                # Look for patterns like "rose to 158,500 CNY/T" or "Lithium rose to 158500"
-                price_patterns = [
-                    r'rose to\s+(\d+(?:,\d+)*(?:\.\d+)?)\s+CNY',
-                    r'(\d{5,7}(?:,\d+)*(?:\.\d+)?)\s+CNY/T',
-                    r'Actual["\s:]+(\d+(?:,\d+)*(?:\.\d+)?)',
-                    r'trade at\s+(\d+(?:,\d+)*(?:\.\d+)?)\s+CNY',
-                ]
+                # Look for the text pattern "rose to X CNY/T on DATE, up Y% from the previous day"
+                change_pattern = r'rose to\s+([\d,]+(?:\.\d+)?)\s+CNY/T.*?up\s+([\d.]+)%\s+from the previous day'
+                change_match = re.search(change_pattern, page_text, re.IGNORECASE)
                 
-                for pattern in price_patterns:
-                    matches = re.findall(pattern, page_text, re.IGNORECASE)
-                    if matches:
-                        for price_str in matches:
-                            try:
-                                price = float(price_str.replace(',', ''))
-                                # Reasonable lithium price range (CNY/T)
-                                if 50000 <= price <= 6000000:
-                                    lithium_data = {
-                                        'price': price,
-                                        'previous_price': price,
-                                        'price_change': 0.0,
-                                        'price_change_percent': 0.0,
-                                        'currency': 'CNY',
-                                        'unit': 'CNY/T',
-                                        'scraped_at': datetime.now(),
-                                        'source': 'Trading Economics (Text Parse)'
-                                    }
-                                    logging.info(f"✅ Found price via text parsing: {price} CNY/T")
-                                    break
-                            except ValueError:
-                                continue
-                        if lithium_data:
-                            break
+                if change_match:
+                    try:
+                        price = float(change_match.group(1).replace(',', ''))
+                        change_percent = float(change_match.group(2))
+                        
+                        # Calculate previous price from percentage
+                        previous_price = price / (1 + change_percent / 100)
+                        price_change = price - previous_price
+                        
+                        lithium_data = {
+                            'price': price,
+                            'previous_price': previous_price,
+                            'price_change': price_change,
+                            'price_change_percent': change_percent,
+                            'currency': 'CNY',
+                            'unit': 'CNY/T',
+                            'scraped_at': datetime.now(),
+                            'source': 'Trading Economics'
+                        }
+                        logging.info(f"✅ Found price via text parsing: {price} CNY/T (+{change_percent}%)")
+                    except (ValueError, ZeroDivisionError) as e:
+                        logging.error(f"Error calculating price change: {e}")
+                
+                # If still no data, try other patterns
+                if not lithium_data:
+                    price_patterns = [
+                        r'(\d{5,7}(?:,\d+)*(?:\.\d+)?)\s+CNY/T',
+                        r'Actual["\s:]+(\d+(?:,\d+)*(?:\.\d+)?)',
+                        r'trade at\s+(\d+(?:,\d+)*(?:\.\d+)?)\s+CNY',
+                    ]
+                    
+                    for pattern in price_patterns:
+                        matches = re.findall(pattern, page_text, re.IGNORECASE)
+                        if matches:
+                            for price_str in matches:
+                                try:
+                                    price = float(price_str.replace(',', ''))
+                                    # Reasonable lithium price range (CNY/T)
+                                    if 50000 <= price <= 6000000:
+                                        lithium_data = {
+                                            'price': price,
+                                            'previous_price': price,
+                                            'price_change': 0.0,
+                                            'price_change_percent': 0.0,
+                                            'currency': 'CNY',
+                                            'unit': 'CNY/T',
+                                            'scraped_at': datetime.now(),
+                                            'source': 'Trading Economics (Text Parse)'
+                                        }
+                                        logging.info(f"✅ Found price via text parsing: {price} CNY/T")
+                                        break
+                                except ValueError:
+                                    continue
+                            if lithium_data:
+                                break
                             
             except Exception as e:
                 logging.error(f"❌ Error in text parsing: {e}")
