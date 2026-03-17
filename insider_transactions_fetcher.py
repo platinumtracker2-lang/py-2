@@ -10,10 +10,20 @@ import logging
 import re
 import csv
 import os
+import sys
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from database_config import get_curser
 from database_operations import insert_insider_transaction
+
+# Set up logging to print to console immediately (no buffering)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s',
+    handlers=[logging.StreamHandler(sys.stdout)]
+)
+# Force stdout to flush immediately
+sys.stdout.reconfigure(line_buffering=True)
 
 def standardize_trade_type(trade_type, price=None):
     """Standardize trade type based on text and optionally price"""

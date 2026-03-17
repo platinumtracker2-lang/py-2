@@ -10,36 +10,35 @@ server_config = os.getenv("server_config")
 
 # Custom ticker mappings for Yahoo Finance
 custom_mappings = {
-    'FCX': 'FCX',
-    'SCCO': 'SCCO',
-    'BHP': 'BHP',
+    'ALB': 'ALB',
+    'SQM': 'SQM',
+    'LTHM': 'LTHM',
+    'LAC': 'LAC',
+    'GNENF': 'GNENF',
     'RIO': 'RIO',
-    'ANTO': 'ANTO.L',  # Antofagasta on London Stock Exchange
-    'TECK': 'TECK',
-    'IVN': 'IVN.TO',  # Ivanhoe Mines
-    'LUN': 'LUN.TO',  # Lundin Mining
-    'FM': 'FM.TO',   # First Quantum Minerals
-    'COPX': 'COPX',  # Global X Copper Miners ETF
-    'CS': 'CS.TO',   # Capstone Copper
-    'ERO': 'ERO.TO', # Ero Copper
-    'HBM': 'HBM.TO', # Hudbay Minerals
-    'TKO': 'TKO.TO', # Taseko Mines
-    'ASCU': 'ASCU.TO', # Arizona Sonoran Copper
-    'WRN': 'WRN.TO', # Western Copper and Gold
-    'IE': 'IE.TO',   # Ivanhoe Electric
-    'SLS': 'SLS.TO', # Solaris Resources
-    'NGEX': 'NGEX.TO', # NGEx Minerals
-    'FOM': 'FOM.TO', # Foran Mining
-    'ZIJMF': 'ZIJMF', # Zijin Mining Group
-    'JIXAY': 'JIXAY', # Jiangxi Copper
-    'MMG': '1208.HK', # MMG Limited on Hong Kong Exchange
-    'CMCL': '3993.HK', # CMOC Group on Hong Kong Exchange
-    'MARI': 'MARI.TO', # Marimaca Copper
-    'NCX': 'NCX.V',  # NorthIsle Copper and Gold
-    'PERU': 'PERU.V', # Chakana Copper
-    'WCU': 'WCU.V',  # World Copper
-    'INFI': 'INFI.V', # Infinitum Copper
-    'COPP': 'COPP.TO' # Horizons Copper Producers Index ETF
+    'LITM': 'LITM',
+    'QDST': 'QDST',
+    'SGML': 'SGML',
+    'LIT': 'LIT',
+    'LIXT': 'LIXT',
+    'LI': 'LI.TO',
+    'LIACF': 'LIACF',
+    'LIILIF': 'LIILIF',
+    'LIACF2': 'LIACF',
+    'E3M': 'E3M.V',
+    'PMET': 'PMET.TO',
+    'FL': 'FL.V',
+    'LITM2': 'LITM',
+    'PLS': 'PLS.AX',
+    'LTR': 'LTR.AX',
+    'MIN': 'MIN.AX',
+    'IGO': 'IGO.AX',
+    'CXO': 'CXO.AX',
+    'GL1': 'GL1.AX',
+    'VUL': 'VUL.AX',
+    'LKE': 'LKE.AX',
+    'AGY': 'AGY.AX',
+    'AKE': 'AKE.AX',
 }
 
 # Exchange suffix mappings for Yahoo Finance
@@ -59,46 +58,46 @@ exchange_mappings = {
     'OTC': ''
 }
 
-# Column 1: Most Watched
+# Column 1: Most Watched Lithium
 most_watched = [
-    {"Name": "Freeport-McMoRan", "Country": "United States", "Ticker": "FCX", "tv_ticker": "FCX", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Southern Copper Corporation", "Country": "United States", "Ticker": "SCCO", "tv_ticker": "SCCO", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "BHP Group", "Country": "Australia", "Ticker": "BHP", "tv_ticker": "BHP", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Rio Tinto", "Country": "United Kingdom", "Ticker": "RIO", "tv_ticker": "RIO", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Antofagasta", "Country": "United Kingdom", "Ticker": "ANTO", "tv_ticker": "ANTO", "Stock exchange": "LSE", "stock_exchange_tv": "LSE"},
-    {"Name": "Teck Resources", "Country": "Canada", "Ticker": "TECK", "tv_ticker": "TECK", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Ivanhoe Mines", "Country": "Canada", "Ticker": "IVN", "tv_ticker": "IVN", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Lundin Mining", "Country": "Sweden", "Ticker": "LUN", "tv_ticker": "LUN", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "First Quantum Minerals", "Country": "Canada", "Ticker": "FM", "tv_ticker": "FM", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Global X Copper Miners ETF", "Country": "United States", "Ticker": "COPX", "tv_ticker": "COPX", "Stock exchange": "NYSE Arca", "stock_exchange_tv": "AMEX"}
+    {"Name": "Albemarle Corporation", "Country": "United States", "Ticker": "ALB", "tv_ticker": "ALB", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Sociedad Quimica y Minera", "Country": "Chile", "Ticker": "SQM", "tv_ticker": "SQM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Livent Corporation", "Country": "United States", "Ticker": "LTHM", "tv_ticker": "LTHM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Lithium Americas", "Country": "Canada", "Ticker": "LAC", "tv_ticker": "LAC", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Ganfeng Lithium (ADR)", "Country": "China", "Ticker": "GNENF", "tv_ticker": "GNENF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
+    {"Name": "Rio Tinto (Arcadium)", "Country": "United Kingdom", "Ticker": "RIO", "tv_ticker": "RIO", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Standard Lithium", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Lithium Argentina", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Sigma Lithium", "Country": "Canada", "Ticker": "SGML", "tv_ticker": "SGML", "Stock exchange": "NASDAQ", "stock_exchange_tv": "NASDAQ"},
+    {"Name": "Global X Lithium ETF", "Country": "United States", "Ticker": "LIT", "tv_ticker": "LIT", "Stock exchange": "NYSE Arca", "stock_exchange_tv": "AMEX"},
 ]
 
 # Column 2: North American Leaders
 north_american_leaders = [
-    {"Name": "Capstone Copper", "Country": "Canada", "Ticker": "CS", "tv_ticker": "CS", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Ero Copper", "Country": "Canada", "Ticker": "ERO", "tv_ticker": "ERO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Hudbay Minerals", "Country": "Canada", "Ticker": "HBM", "tv_ticker": "HBM", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Taseko Mines", "Country": "Canada", "Ticker": "TKO", "tv_ticker": "TKO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Arizona Sonoran Copper", "Country": "United States", "Ticker": "ASCU", "tv_ticker": "ASCU", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Western Copper and Gold", "Country": "Canada", "Ticker": "WRN", "tv_ticker": "WRN", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Ivanhoe Electric", "Country": "United States", "Ticker": "IE", "tv_ticker": "IE", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Solaris Resources", "Country": "Ecuador", "Ticker": "SLS", "tv_ticker": "SLS", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "NGEx Minerals", "Country": "Canada", "Ticker": "NGEX", "tv_ticker": "NGEX", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Foran Mining", "Country": "Canada", "Ticker": "FOM", "tv_ticker": "FOM", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"}
+    {"Name": "Lithium Ionic", "Country": "Canada", "Ticker": "LIILIF", "tv_ticker": "LIILIF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
+    {"Name": "Lithium Americas Corp", "Country": "Canada", "Ticker": "LIACF", "tv_ticker": "LIACF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
+    {"Name": "E3 Lithium", "Country": "Canada", "Ticker": "E3M", "tv_ticker": "E3M", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Patriot Battery Metals", "Country": "Canada", "Ticker": "PMET", "tv_ticker": "PMET", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Frontier Lithium", "Country": "Canada", "Ticker": "FL", "tv_ticker": "FL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Standard Lithium", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "QuantumScape (batteries)", "Country": "United States", "Ticker": "QDST", "tv_ticker": "QDST", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Euro Manganese", "Country": "Canada", "Ticker": "EEMMF", "tv_ticker": "EEMMF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
+    {"Name": "Li Auto (EV)", "Country": "China", "Ticker": "LI", "tv_ticker": "LI", "Stock exchange": "NASDAQ", "stock_exchange_tv": "NASDAQ"},
+    {"Name": "Lithium Americas", "Country": "Canada", "Ticker": "LIACF", "tv_ticker": "LIACF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
 ]
 
-# Column 3: Global Market Leaders
+# Column 3: Australian Lithium Leaders
 global_market_leaders = [
-    {"Name": "Zijin Mining Group", "Country": "China", "Ticker": "ZIJMF", "tv_ticker": "ZIJMF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "Jiangxi Copper", "Country": "China", "Ticker": "JIXAY", "tv_ticker": "JIXAY", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "MMG Limited", "Country": "China", "Ticker": "MMG", "tv_ticker": "MMG", "Stock exchange": "HKEX", "stock_exchange_tv": "HKEX"},
-    {"Name": "CMOC Group", "Country": "China", "Ticker": "CMCL", "tv_ticker": "CMCL", "Stock exchange": "HKEX", "stock_exchange_tv": "HKEX"},
-    {"Name": "Marimaca Copper", "Country": "Chile", "Ticker": "MARI", "tv_ticker": "MARI", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "NorthIsle Copper and Gold", "Country": "Canada", "Ticker": "NCX", "tv_ticker": "NCX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Chakana Copper", "Country": "Peru", "Ticker": "PERU", "tv_ticker": "PERU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "World Copper", "Country": "Canada", "Ticker": "WCU", "tv_ticker": "WCU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Infinitum Copper", "Country": "Canada", "Ticker": "INFI", "tv_ticker": "INFI", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Horizons Copper Producers Index ETF", "Country": "Canada", "Ticker": "COPP", "tv_ticker": "COPP", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"}
+    {"Name": "Pilbara Minerals", "Country": "Australia", "Ticker": "PLS", "tv_ticker": "PLS", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Liontown Resources", "Country": "Australia", "Ticker": "LTR", "tv_ticker": "LTR", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Mineral Resources", "Country": "Australia", "Ticker": "MIN", "tv_ticker": "MIN", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "IGO Limited", "Country": "Australia", "Ticker": "IGO", "tv_ticker": "IGO", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Core Lithium", "Country": "Australia", "Ticker": "CXO", "tv_ticker": "CXO", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Global Lithium Resources", "Country": "Australia", "Ticker": "GL1", "tv_ticker": "GL1", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Vulcan Energy Resources", "Country": "Australia", "Ticker": "VUL", "tv_ticker": "VUL", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Lake Resources", "Country": "Australia", "Ticker": "LKE", "tv_ticker": "LKE", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Argosy Minerals", "Country": "Australia", "Ticker": "AGY", "tv_ticker": "AGY", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Allkem Limited", "Country": "Australia", "Ticker": "AKE", "tv_ticker": "AKE", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
 ]
 
 # Combine all stocks for processing

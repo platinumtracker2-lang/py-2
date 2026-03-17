@@ -17,7 +17,8 @@ def get_curser():
         user=DB_USER,
         password=DB_PASSWORD,
         host=DB_HOST,
-        port=DB_PORT
+        port=DB_PORT,
+        connect_timeout=10
     )
     # Create a cursor
     cursor = connection.cursor()
