@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Main Application - Lithium Stock Data Collection Pipeline
+Main Application - Nickel Stock Data Collection Pipeline
 Process-based execution: 
-- process1 = most followed stocks fetcher (lithium stocks)
-- process2 = metal price fetcher (lithium ETF, aluminum, nickel, zinc, platinum)
+- process1 = most followed stocks fetcher (nickel stocks)
+- process2 = metal price fetcher (nickel ETF, aluminum, nickel, zinc, platinum)
 - process3 = nickel price scraper (Trading Economics)
-- process4 = insider transactions fetcher (lithium stocks)
+- process4 = insider transactions fetcher (nickel stocks)
 
 IMPORTANT: Process is updated BEFORE execution to prevent getting stuck on failures
 """
