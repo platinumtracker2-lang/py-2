@@ -281,3 +281,48 @@ def insert_insider_transaction(cursor, connection, transaction_data):
         connection.rollback()
         logging.error(f"Error inserting insider transaction for {transaction_data['ticker']}: {e}")
         raise
+
+
+def insert_nickel_price(cursor, connection, nickel_data):
+    """
+    Insert nickel price data into api_app_cmecopperspot table.
+    Replaces today's existing nickel record before inserting fresh data.
+    Uses globex_code = 'NICKEL_USD' as the identifier.
+    """
+    try:
+        # Remove today's existing nickel record
+        cursor.execute(
+            "DELETE FROM api_app_cmecopperspot WHERE globex_code = %s AND DATE(scraped_at) = CURRENT_DATE;",
+            ('NICKEL_USD',)
+        )
+
+        insert_query = """
+        INSERT INTO api_app_cmecopperspot (
+            id, globex_code, last_price, price_change, price_change_percent,
+            volume, is_decrease, source, scraped_at, created_at, updated_at
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+        """
+
+        cursor.execute(insert_query, (
+            str(uuid.uuid4()),
+            'NICKEL_USD',
+            nickel_data['price'],
+            nickel_data['price_change'],
+            nickel_data['price_change_percent'],
+            0,                                   # volume — not applicable
+            nickel_data['price_change'] < 0,     # is_decrease
+            nickel_data['source'],
+            nickel_data['scraped_at'],
+            datetime.now(),
+            datetime.now(),
+        ))
+
+        connection.commit()
+        logging.info(
+            f"Nickel price inserted: {nickel_data['price']} {nickel_data['unit']}"
+        )
+
+    except Exception as e:
+        connection.rollback()
+        logging.error(f"Error inserting nickel price: {e}")
+        raise

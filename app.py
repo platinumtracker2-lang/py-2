@@ -4,7 +4,7 @@ Main Application - Lithium Stock Data Collection Pipeline
 Process-based execution: 
 - process1 = most followed stocks fetcher (lithium stocks)
 - process2 = metal price fetcher (lithium ETF, aluminum, nickel, zinc, platinum)
-- process3 = lithium price scraper (Trading Economics)
+- process3 = nickel price scraper (Trading Economics)
 - process4 = insider transactions fetcher (lithium stocks)
 
 IMPORTANT: Process is updated BEFORE execution to prevent getting stuck on failures
@@ -18,7 +18,7 @@ from datetime import datetime
 # Import our modules
 from most_followed import get_most_followed_data
 from copper_price_fetcher import main as run_metal_price_fetcher
-from lithium_price_scraper_simple import main as run_lithium_scraper
+from nickel_price_scraper import main as run_nickel_price_scraper
 from insider_transactions_fetcher import main as run_insider_transactions_fetcher
 from database_config import get_curser
 from database_operations import update_process_status
@@ -96,8 +96,8 @@ def main():
             logging.error(f"❌ Error in process2: {e}")
             
     elif current_process == "process3":
-        # Lithium price scraper
-        logging.info("🚀 STARTING PROCESS 3: LITHIUM PRICE SCRAPER")
+        # Nickel price scraper
+        logging.info("🚀 STARTING PROCESS 3: NICKEL PRICE SCRAPER")
         
         # Update to next process FIRST (before execution) - cycling to process4
         connection, cursor = get_curser()
@@ -107,8 +107,8 @@ def main():
         connection.close()
         
         try:
-            logging.info("🌐 About to run lithium price scraper...")
-            run_lithium_scraper()
+            logging.info("🌐 About to run nickel price scraper...")
+            run_nickel_price_scraper()
             logging.info("✅ Process 3 completed successfully")
         except Exception as e:
             logging.error(f"❌ Error in process3: {e}")
