@@ -17,7 +17,7 @@ from datetime import datetime
 
 # Import our modules
 from most_followed import get_most_followed_data
-from copper_price_fetcher import main as run_metal_price_fetcher
+from metal_price_fetcher import main as run_metal_price_fetcher
 from nickel_price_scraper import main as run_nickel_price_scraper
 from insider_transactions_fetcher import main as run_insider_transactions_fetcher
 from database_config import get_curser
