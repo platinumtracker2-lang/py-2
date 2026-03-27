@@ -265,9 +265,9 @@ def get_canadian_insider_data(ticker, company_name):
         return []
 
 def load_tickers_from_csv():
-    """Load tickers from lithium_stocks_complete.csv"""
+    """Load tickers from nickel_stocks_complete.csv"""
     tickers_data = []
-    csv_path = os.path.join(os.path.dirname(__file__), 'lithium_stocks_complete.csv')
+    csv_path = os.path.join(os.path.dirname(__file__), 'nickel_stocks_complete.csv')
     
     try:
         with open(csv_path, 'r', encoding='utf-8') as file:
