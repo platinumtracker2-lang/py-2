@@ -10,35 +10,29 @@ server_config = os.getenv("server_config")
 
 # Custom ticker mappings for Yahoo Finance
 custom_mappings = {
-    'ALB': 'ALB',
-    'SQM': 'SQM',
-    'LTHM': 'LTHM',
-    'LAC': 'LAC',
-    'GNENF': 'GNENF',
-    'RIO': 'RIO',
-    'LITM': 'LITM',
-    'QDST': 'QDST',
-    'SGML': 'SGML',
-    'LIT': 'LIT',
-    'LIXT': 'LIXT',
-    'LI': 'LI.TO',
-    'LIACF': 'LIACF',
-    'LIILIF': 'LIILIF',
-    'LIACF2': 'LIACF',
-    'E3M': 'E3M.V',
-    'PMET': 'PMET.TO',
-    'FL': 'FL.V',
-    'LITM2': 'LITM',
-    'PLS': 'PLS.AX',
-    'LTR': 'LTR.AX',
-    'MIN': 'MIN.AX',
+    'TLO': 'TLO.TO',
+    'VALE': 'VALE',
+    'PNPN': 'PNPN.V',
+    'CNC': 'CNC.V',
+    'FPX': 'FPX.V',
+    'S': 'S.TO',       # Sherritt International
+    'NICX': 'NICX.V',
+    'LZM': 'LZM',
     'IGO': 'IGO.AX',
-    'CXO': 'CXO.AX',
-    'GL1': 'GL1.AX',
-    'VUL': 'VUL.AX',
-    'LKE': 'LKE.AX',
-    'AGY': 'AGY.AX',
-    'AKE': 'AKE.AX',
+    'NICU': 'NICU.V',
+    'RNC': 'RNC.V',
+    'NIC': 'NIC.V',
+    'SRL': 'SRL.V',
+    'FAN': 'FAN.V',
+    'NEXM': 'NEXM.V',
+    'PMI': 'PMI.V',
+    'GRDM': 'GRDM.V',
+    'EVNI': 'EVNI.V',
+    'MINE': 'MINE.V',
+    'PDCO': 'PDCO.V',
+    'SAM': 'SAM.V',
+    'MNS': 'MNS.V',
+    'SHL': 'SHL.V',
 }
 
 # Exchange suffix mappings for Yahoo Finance
@@ -58,46 +52,46 @@ exchange_mappings = {
     'OTC': ''
 }
 
-# Column 1: Most Watched Lithium
+# Column 1: Global Nickel Producers & Major Developers
 most_watched = [
-    {"Name": "Albemarle Corporation", "Country": "United States", "Ticker": "ALB", "tv_ticker": "ALB", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Sociedad Quimica y Minera", "Country": "Chile", "Ticker": "SQM", "tv_ticker": "SQM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Livent Corporation", "Country": "United States", "Ticker": "LTHM", "tv_ticker": "LTHM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Lithium Americas", "Country": "Canada", "Ticker": "LAC", "tv_ticker": "LAC", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Ganfeng Lithium (ADR)", "Country": "China", "Ticker": "GNENF", "tv_ticker": "GNENF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "Rio Tinto (Arcadium)", "Country": "United Kingdom", "Ticker": "RIO", "tv_ticker": "RIO", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Standard Lithium", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Lithium Argentina", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Sigma Lithium", "Country": "Canada", "Ticker": "SGML", "tv_ticker": "SGML", "Stock exchange": "NASDAQ", "stock_exchange_tv": "NASDAQ"},
-    {"Name": "Global X Lithium ETF", "Country": "United States", "Ticker": "LIT", "tv_ticker": "LIT", "Stock exchange": "NYSE Arca", "stock_exchange_tv": "AMEX"},
-]
-
-# Column 2: North American Leaders
-north_american_leaders = [
-    {"Name": "Lithium Ionic", "Country": "Canada", "Ticker": "LIILIF", "tv_ticker": "LIILIF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "Lithium Americas Corp", "Country": "Canada", "Ticker": "LIACF", "tv_ticker": "LIACF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "E3 Lithium", "Country": "Canada", "Ticker": "E3M", "tv_ticker": "E3M", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Patriot Battery Metals", "Country": "Canada", "Ticker": "PMET", "tv_ticker": "PMET", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Frontier Lithium", "Country": "Canada", "Ticker": "FL", "tv_ticker": "FL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Standard Lithium", "Country": "Canada", "Ticker": "LITM", "tv_ticker": "LITM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "QuantumScape (batteries)", "Country": "United States", "Ticker": "QDST", "tv_ticker": "QDST", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Euro Manganese", "Country": "Canada", "Ticker": "EEMMF", "tv_ticker": "EEMMF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-    {"Name": "Li Auto (EV)", "Country": "China", "Ticker": "LI", "tv_ticker": "LI", "Stock exchange": "NASDAQ", "stock_exchange_tv": "NASDAQ"},
-    {"Name": "Lithium Americas", "Country": "Canada", "Ticker": "LIACF", "tv_ticker": "LIACF", "Stock exchange": "OTC", "stock_exchange_tv": "OTC"},
-]
-
-# Column 3: Australian Lithium Leaders
-global_market_leaders = [
-    {"Name": "Pilbara Minerals", "Country": "Australia", "Ticker": "PLS", "tv_ticker": "PLS", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Liontown Resources", "Country": "Australia", "Ticker": "LTR", "tv_ticker": "LTR", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Mineral Resources", "Country": "Australia", "Ticker": "MIN", "tv_ticker": "MIN", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Talon Metals", "Country": "Canada", "Ticker": "TLO", "tv_ticker": "TLO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Vale SA", "Country": "Brazil", "Ticker": "VALE", "tv_ticker": "VALE", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Power Metallic Mines", "Country": "Canada", "Ticker": "PNPN", "tv_ticker": "PNPN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Canada Nickel", "Country": "Canada", "Ticker": "CNC", "tv_ticker": "CNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "FPX Nickel", "Country": "Canada", "Ticker": "FPX", "tv_ticker": "FPX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Sherritt International", "Country": "Canada", "Ticker": "S", "tv_ticker": "S", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Nickel 28 Capital", "Country": "Canada", "Ticker": "NICX", "tv_ticker": "NICX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Lifezone Metals", "Country": "United States", "Ticker": "LZM", "tv_ticker": "LZM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
     {"Name": "IGO Limited", "Country": "Australia", "Ticker": "IGO", "tv_ticker": "IGO", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Core Lithium", "Country": "Australia", "Ticker": "CXO", "tv_ticker": "CXO", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Global Lithium Resources", "Country": "Australia", "Ticker": "GL1", "tv_ticker": "GL1", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Vulcan Energy Resources", "Country": "Australia", "Ticker": "VUL", "tv_ticker": "VUL", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Lake Resources", "Country": "Australia", "Ticker": "LKE", "tv_ticker": "LKE", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Argosy Minerals", "Country": "Australia", "Ticker": "AGY", "tv_ticker": "AGY", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Allkem Limited", "Country": "Australia", "Ticker": "AKE", "tv_ticker": "AKE", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
+    {"Name": "Magna Mining", "Country": "Canada", "Ticker": "NICU", "tv_ticker": "NICU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+]
+
+# Column 2: North American Developers
+north_american_leaders = [
+    {"Name": "Talon Metals", "Country": "Canada", "Ticker": "TLO", "tv_ticker": "TLO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Canada Nickel", "Country": "Canada", "Ticker": "CNC", "tv_ticker": "CNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "FPX Nickel", "Country": "Canada", "Ticker": "FPX", "tv_ticker": "FPX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Magna Mining", "Country": "Canada", "Ticker": "NICU", "tv_ticker": "NICU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Royal Nickel", "Country": "Canada", "Ticker": "RNC", "tv_ticker": "RNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Nickel Creek Platinum", "Country": "Canada", "Ticker": "NIC", "tv_ticker": "NIC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Stillwater Critical Minerals", "Country": "Canada", "Ticker": "SRL", "tv_ticker": "SRL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "First Atlantic Nickel", "Country": "Canada", "Ticker": "FAN", "tv_ticker": "FAN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "NexMetals Mining", "Country": "Canada", "Ticker": "NEXM", "tv_ticker": "NEXM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Nickel 28 Capital", "Country": "Canada", "Ticker": "NICX", "tv_ticker": "NICX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+]
+
+# Column 3: Explorer Discoveries
+global_market_leaders = [
+    {"Name": "Perseverance Metals", "Country": "Canada", "Ticker": "PMI", "tv_ticker": "PMI", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Power Metallic Mines", "Country": "Canada", "Ticker": "PNPN", "tv_ticker": "PNPN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Grid Metals", "Country": "Canada", "Ticker": "GRDM", "tv_ticker": "GRDM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "EV Nickel", "Country": "Canada", "Ticker": "EVNI", "tv_ticker": "EVNI", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Inomin Mines", "Country": "Canada", "Ticker": "MINE", "tv_ticker": "MINE", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Palladium One Mining", "Country": "Canada", "Ticker": "PDCO", "tv_ticker": "PDCO", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Sama Resources", "Country": "Canada", "Ticker": "SAM", "tv_ticker": "SAM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "First Atlantic Nickel", "Country": "Canada", "Ticker": "FAN", "tv_ticker": "FAN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Manitsog Mineral Resources", "Country": "Canada", "Ticker": "MNS", "tv_ticker": "MNS", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Homeland Nickel", "Country": "Canada", "Ticker": "SHL", "tv_ticker": "SHL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
 ]
 
 # Combine all stocks for processing
