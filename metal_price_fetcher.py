@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Metal Price Fetcher - Process 2
-Fetches real-time metal prices (Nickel ETF, aluminum, nickel, zinc, platinum) from Yahoo Finance and stores in database
+Fetches real-time metal prices (Gold, Silver, Platinum, Palladium, Copper) from Yahoo Finance and stores in database
 """
 
 import yfinance as yf
@@ -49,13 +49,13 @@ def fetch_metal_price_from_yahoo(symbol, metal_name):
 
 
 def fetch_all_metal_prices():
-    """Fetch prices for all nickel-related metals"""
+    """Fetch prices for gold & silver related metals"""
     metals = [
-        {'symbol': 'NKEL', 'name': 'Nickel ETF'},   # Sprott Nickel ETF
-        {'symbol': 'NI=F', 'name': 'Nickel'},
-        {'symbol': 'ALI=F', 'name': 'Aluminum'},
-        {'symbol': 'ZN=F', 'name': 'Zinc'},
+        {'symbol': 'GC=F', 'name': 'Gold'},
+        {'symbol': 'SI=F', 'name': 'Silver'},
         {'symbol': 'PL=F', 'name': 'Platinum'},
+        {'symbol': 'PA=F', 'name': 'Palladium'},
+        {'symbol': 'HG=F', 'name': 'Copper'},
     ]
 
     prices = []

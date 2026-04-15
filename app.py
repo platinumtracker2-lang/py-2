@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Main Application - Nickel Stock Data Collection Pipeline
+Main Application - Gold & Silver Stock Data Collection Pipeline
 Process-based execution: 
-- process1 = most followed stocks fetcher (nickel stocks)
-- process2 = metal price fetcher (nickel ETF, aluminum, nickel, zinc, platinum)
-- process3 = nickel price scraper (Trading Economics)
-- process4 = insider transactions fetcher (nickel stocks)
+- process1 = most followed stocks fetcher (gold & silver stocks)
+- process2 = metal price fetcher (gold, silver, platinum, palladium, copper)
+- process3 = gold/silver price scraper (Trading Economics)
+- process4 = insider transactions fetcher (gold & silver stocks)
 
 IMPORTANT: Process is updated BEFORE execution to prevent getting stuck on failures
 """
@@ -18,7 +18,7 @@ from datetime import datetime
 # Import our modules
 from most_followed import get_most_followed_data
 from metal_price_fetcher import main as run_metal_price_fetcher
-from nickel_price_scraper import main as run_nickel_price_scraper
+from nickel_price_scraper import main as run_gold_silver_price_scraper
 from insider_transactions_fetcher import main as run_insider_transactions_fetcher
 from database_config import get_curser
 from database_operations import update_process_status
@@ -96,8 +96,8 @@ def main():
             logging.error(f"❌ Error in process2: {e}")
             
     elif current_process == "process3":
-        # Nickel price scraper
-        logging.info("🚀 STARTING PROCESS 3: NICKEL PRICE SCRAPER")
+        # Gold/Silver price scraper
+        logging.info("🚀 STARTING PROCESS 3: GOLD/SILVER PRICE SCRAPER")
         
         # Update to next process FIRST (before execution) - cycling to process4
         connection, cursor = get_curser()
@@ -107,8 +107,8 @@ def main():
         connection.close()
         
         try:
-            logging.info("🌐 About to run nickel price scraper...")
-            run_nickel_price_scraper()
+            logging.info("🌐 About to run gold/silver price scraper...")
+            run_gold_silver_price_scraper()
             logging.info("✅ Process 3 completed successfully")
         except Exception as e:
             logging.error(f"❌ Error in process3: {e}")

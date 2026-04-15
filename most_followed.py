@@ -10,29 +10,30 @@ server_config = os.getenv("server_config")
 
 # Custom ticker mappings for Yahoo Finance
 custom_mappings = {
-    'TLO': 'TLO.TO',
-    'VALE': 'VALE',
-    'PNPN': 'PNPN.V',
-    'CNC': 'CNC.V',
-    'FPX': 'FPX.V',
-    'S': 'S.TO',       # Sherritt International
-    'NICX': 'NICX.V',
-    'LZM': 'LZM',
-    'IGO': 'IGO.AX',
-    'NICU': 'NICU.V',
-    'RNC': 'RNC.V',
-    'NIC': 'NIC.V',
-    'SRL': 'SRL.V',
-    'FAN': 'FAN.V',
-    'NEXM': 'NEXM.V',
-    'PMI': 'PMI.V',
-    'GRDM': 'GRDM.V',
-    'EVNI': 'EVNI.V',
-    'MINE': 'MINE.V',
-    'PDCO': 'PDCO.V',
-    'SAM': 'SAM.V',
-    'MNS': 'MNS.V',
-    'SHL': 'SHL.V',
+    'NEM': 'NEM',
+    'GOLD': 'GOLD',
+    'AEM': 'AEM',
+    'FNV': 'FNV',
+    'WPM': 'WPM',
+    'RGLD': 'RGLD',
+    'KGC': 'KGC',
+    'GFI': 'GFI',
+    'AU': 'AU',
+    'AGI': 'AGI.TO',
+    'EQX': 'EQX.TO',
+    'BTG': 'BTG',
+    'IAG': 'IAG',
+    'EGO': 'EGO',
+    'OR': 'OR.TO',
+    'SAND': 'SAND',
+    'PAAS': 'PAAS',
+    'AG': 'AG',
+    'HL': 'HL',
+    'CDE': 'CDE',
+    'EXK': 'EXK',
+    'SVM': 'SVM',
+    'WDO': 'WDO.TO',
+    'TXG': 'TXG.TO',
 }
 
 # Exchange suffix mappings for Yahoo Finance
@@ -52,46 +53,46 @@ exchange_mappings = {
     'OTC': ''
 }
 
-# Column 1: Global Nickel Producers & Major Developers
+# Column 1: Major Gold Producers & Royalty Companies
 most_watched = [
-    {"Name": "Talon Metals", "Country": "Canada", "Ticker": "TLO", "tv_ticker": "TLO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Vale SA", "Country": "Brazil", "Ticker": "VALE", "tv_ticker": "VALE", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "Power Metallic Mines", "Country": "Canada", "Ticker": "PNPN", "tv_ticker": "PNPN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Canada Nickel", "Country": "Canada", "Ticker": "CNC", "tv_ticker": "CNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "FPX Nickel", "Country": "Canada", "Ticker": "FPX", "tv_ticker": "FPX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Sherritt International", "Country": "Canada", "Ticker": "S", "tv_ticker": "S", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Nickel 28 Capital", "Country": "Canada", "Ticker": "NICX", "tv_ticker": "NICX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Lifezone Metals", "Country": "United States", "Ticker": "LZM", "tv_ticker": "LZM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
-    {"Name": "IGO Limited", "Country": "Australia", "Ticker": "IGO", "tv_ticker": "IGO", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
-    {"Name": "Magna Mining", "Country": "Canada", "Ticker": "NICU", "tv_ticker": "NICU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Newmont Corporation", "Country": "USA", "Ticker": "NEM", "tv_ticker": "NEM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Barrick Gold", "Country": "Canada", "Ticker": "GOLD", "tv_ticker": "GOLD", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Agnico Eagle Mines", "Country": "Canada", "Ticker": "AEM", "tv_ticker": "AEM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Franco-Nevada", "Country": "Canada", "Ticker": "FNV", "tv_ticker": "FNV", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Wheaton Precious Metals", "Country": "Canada", "Ticker": "WPM", "tv_ticker": "WPM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Royal Gold", "Country": "USA", "Ticker": "RGLD", "tv_ticker": "RGLD", "Stock exchange": "NASDAQ", "stock_exchange_tv": "NASDAQ"},
+    {"Name": "Kinross Gold", "Country": "Canada", "Ticker": "KGC", "tv_ticker": "KGC", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Gold Fields", "Country": "South Africa", "Ticker": "GFI", "tv_ticker": "GFI", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "AngloGold Ashanti", "Country": "South Africa", "Ticker": "AU", "tv_ticker": "AU", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Alamos Gold", "Country": "Canada", "Ticker": "AGI", "tv_ticker": "AGI", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
 ]
 
-# Column 2: North American Developers
+# Column 2: Silver Producers & Mid-Tier Gold
 north_american_leaders = [
-    {"Name": "Talon Metals", "Country": "Canada", "Ticker": "TLO", "tv_ticker": "TLO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
-    {"Name": "Canada Nickel", "Country": "Canada", "Ticker": "CNC", "tv_ticker": "CNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "FPX Nickel", "Country": "Canada", "Ticker": "FPX", "tv_ticker": "FPX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Magna Mining", "Country": "Canada", "Ticker": "NICU", "tv_ticker": "NICU", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Royal Nickel", "Country": "Canada", "Ticker": "RNC", "tv_ticker": "RNC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Nickel Creek Platinum", "Country": "Canada", "Ticker": "NIC", "tv_ticker": "NIC", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Stillwater Critical Minerals", "Country": "Canada", "Ticker": "SRL", "tv_ticker": "SRL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "First Atlantic Nickel", "Country": "Canada", "Ticker": "FAN", "tv_ticker": "FAN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "NexMetals Mining", "Country": "Canada", "Ticker": "NEXM", "tv_ticker": "NEXM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Nickel 28 Capital", "Country": "Canada", "Ticker": "NICX", "tv_ticker": "NICX", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "Pan American Silver", "Country": "Canada", "Ticker": "PAAS", "tv_ticker": "PAAS", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "First Majestic Silver", "Country": "Canada", "Ticker": "AG", "tv_ticker": "AG", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Hecla Mining", "Country": "USA", "Ticker": "HL", "tv_ticker": "HL", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Coeur Mining", "Country": "USA", "Ticker": "CDE", "tv_ticker": "CDE", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Endeavour Silver", "Country": "Canada", "Ticker": "EXK", "tv_ticker": "EXK", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "SilverCorp Metals", "Country": "Canada", "Ticker": "SVM", "tv_ticker": "SVM", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Osisko Gold Royalties", "Country": "Canada", "Ticker": "OR", "tv_ticker": "OR", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Sandstorm Gold Royalties", "Country": "Canada", "Ticker": "SAND", "tv_ticker": "SAND", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Equinox Gold", "Country": "Canada", "Ticker": "EQX", "tv_ticker": "EQX", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "B2Gold", "Country": "Canada", "Ticker": "BTG", "tv_ticker": "BTG", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
 ]
 
-# Column 3: Explorer Discoveries
+# Column 3: Junior & Developer Gold/Silver
 global_market_leaders = [
-    {"Name": "Perseverance Metals", "Country": "Canada", "Ticker": "PMI", "tv_ticker": "PMI", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Power Metallic Mines", "Country": "Canada", "Ticker": "PNPN", "tv_ticker": "PNPN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Grid Metals", "Country": "Canada", "Ticker": "GRDM", "tv_ticker": "GRDM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "EV Nickel", "Country": "Canada", "Ticker": "EVNI", "tv_ticker": "EVNI", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Inomin Mines", "Country": "Canada", "Ticker": "MINE", "tv_ticker": "MINE", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Palladium One Mining", "Country": "Canada", "Ticker": "PDCO", "tv_ticker": "PDCO", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Sama Resources", "Country": "Canada", "Ticker": "SAM", "tv_ticker": "SAM", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "First Atlantic Nickel", "Country": "Canada", "Ticker": "FAN", "tv_ticker": "FAN", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Manitsog Mineral Resources", "Country": "Canada", "Ticker": "MNS", "tv_ticker": "MNS", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
-    {"Name": "Homeland Nickel", "Country": "Canada", "Ticker": "SHL", "tv_ticker": "SHL", "Stock exchange": "TSX.V", "stock_exchange_tv": "TSXV"},
+    {"Name": "IAMGOLD", "Country": "Canada", "Ticker": "IAG", "tv_ticker": "IAG", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Eldorado Gold", "Country": "Canada", "Ticker": "EGO", "tv_ticker": "EGO", "Stock exchange": "NYSE", "stock_exchange_tv": "NYSE"},
+    {"Name": "Wesdome Gold Mines", "Country": "Canada", "Ticker": "WDO", "tv_ticker": "WDO", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Torex Gold Resources", "Country": "Canada", "Ticker": "TXG", "tv_ticker": "TXG", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Dundee Precious Metals", "Country": "Canada", "Ticker": "DPM", "tv_ticker": "DPM", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Argonaut Gold", "Country": "Canada", "Ticker": "AR", "tv_ticker": "AR", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Silvercrest Metals", "Country": "Canada", "Ticker": "SIL", "tv_ticker": "SIL", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "MAG Silver", "Country": "Canada", "Ticker": "MAG", "tv_ticker": "MAG", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Fortuna Silver Mines", "Country": "Canada", "Ticker": "FVI", "tv_ticker": "FVI", "Stock exchange": "TSX", "stock_exchange_tv": "TSX"},
+    {"Name": "Adriatic Metals", "Country": "Australia", "Ticker": "ADT1", "tv_ticker": "ADT1", "Stock exchange": "ASX", "stock_exchange_tv": "ASX"},
 ]
 
 # Combine all stocks for processing
