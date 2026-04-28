@@ -85,50 +85,6 @@ def update_process_status(cursor, connection, process_name):
     cursor.execute("INSERT INTO process_python2 (id, current_process) VALUES (%s, %s)", (str(uuid.uuid4()), process_name))
     connection.commit()
 
-def insert_metal_price(cursor, connection, price_data):
-    """Insert metal price data into the database"""
-    try:
-        # First, delete any existing records for the same metal
-        delete_query = """
-        DELETE FROM api_app_metalprices 
-        WHERE metal_name = %s;
-        """
-        cursor.execute(delete_query, (price_data['metal_name'],))
-
-        # SQL query to insert data into the metal_prices table
-        insert_query = """
-        INSERT INTO api_app_metalprices (
-            id, metal_name, symbol, price, price_change, price_change_percent, 
-            currency, exchange, last_updated, created_at, updated_at
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
-        """
-
-        # Data to be inserted
-        metal_data = (
-            str(uuid.uuid4()),  # id (UUID)
-            price_data['metal_name'],
-            price_data['symbol'],
-            price_data['price'],
-            price_data['price_change'],
-            price_data['price_change_percent'],
-            price_data['currency'],
-            price_data['exchange'],
-            price_data['last_updated'],
-            datetime.now(),  # created_at
-            datetime.now()   # updated_at
-        )
-
-        # Execute the SQL query with the data
-        cursor.execute(insert_query, metal_data)
-        
-        # Commit the transaction
-        connection.commit()
-        print(f"Metal price data for {price_data['metal_name']} inserted successfully!")
-
-    except Exception as e:
-        # Rollback the transaction in case of an error
-        connection.rollback()
-        print(f"Error inserting metal price data for {price_data['metal_name']}: {e}")
 
 def _clean_numeric(value):
     """Strip currency symbols and commas, return float or 0.0"""
@@ -188,49 +144,4 @@ def insert_insider_transaction(cursor, connection, transaction_data):
     except Exception as e:
         connection.rollback()
         logging.error(f"Error inserting insider transaction for {transaction_data['ticker']}: {e}")
-        raise
-
-
-def insert_nickel_price(cursor, connection, nickel_data):
-    """
-    Insert nickel price data into api_app_cmecopperspot table.
-    Replaces today's existing nickel record before inserting fresh data.
-    Uses globex_code = 'NICKEL_USD' as the identifier.
-    """
-    try:
-        # Remove today's existing nickel record
-        cursor.execute(
-            "DELETE FROM api_app_cmecopperspot WHERE globex_code = %s AND DATE(scraped_at) = CURRENT_DATE;",
-            ('NICKEL_USD',)
-        )
-
-        insert_query = """
-        INSERT INTO api_app_cmecopperspot (
-            id, globex_code, last_price, price_change, price_change_percent,
-            volume, is_decrease, source, scraped_at, created_at, updated_at
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
-        """
-
-        cursor.execute(insert_query, (
-            str(uuid.uuid4()),
-            'NICKEL_USD',
-            nickel_data['price'],
-            nickel_data['price_change'],
-            nickel_data['price_change_percent'],
-            0,                                   # volume — not applicable
-            nickel_data['price_change'] < 0,     # is_decrease
-            nickel_data['source'],
-            nickel_data['scraped_at'],
-            datetime.now(),
-            datetime.now(),
-        ))
-
-        connection.commit()
-        logging.info(
-            f"Nickel price inserted: {nickel_data['price']} {nickel_data['unit']}"
-        )
-
-    except Exception as e:
-        connection.rollback()
-        logging.error(f"Error inserting nickel price: {e}")
         raise
