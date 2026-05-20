@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Main Application - Gold & Silver Stock Data Collection Pipeline
+Main Application - Platinum/PGM Stock Data Collection Pipeline
 Process-based execution:
-- process1 = most followed stocks fetcher (gold & silver stocks)
-- process2 = insider transactions fetcher (gold & silver stocks)
+- process1 = most followed stocks fetcher (PGM stocks)
+- process2 = insider transactions fetcher (PGM stocks)
 
 IMPORTANT: Process is updated BEFORE execution to prevent getting stuck on failures
 """
